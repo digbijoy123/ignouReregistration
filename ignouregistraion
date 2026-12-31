@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGNOU Samarth — Course Selection</title>
+<style>
+:root{--blue:#1685d4;--btn:#5798e9;--green:#2eaa58;--ink:#333;--line:#ddd;--page:#f1f1f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font:14px Arial,Helvetica,sans-serif;color:var(--ink)}
+.topbar{height:45px;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:relative;z-index:2}
+.brand{font-size:18px;color:#2586c5;font-weight:500;letter-spacing:-.4px}
+.user{display:flex;align-items:center;gap:8px;color:#526074;font-size:13px}
+.avatar{width:23px;height:23px;border-radius:50%;background:#455c73;position:relative}
+.avatar:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;left:7px;top:3px}
+.avatar:after{content:"";position:absolute;width:17px;height:8px;border-radius:10px 10px 7px 7px;background:#fff;left:3px;bottom:2px}
+.sidebar{position:absolute;top:45px;left:0;bottom:0;width:174px;background:#f8f8f8;padding:32px 19px;color:#666}
+.sidebar strong{display:block;color:#333;font-size:13px;margin-bottom:27px}
+.sidebar a{display:block;color:#777;text-decoration:none;margin:0 0 24px}
+.main{margin-left:174px;padding:33px 18px 40px;max-width:1030px}
+.breadcrumb{font-size:13px;color:#666;margin:0 0 8px}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.panel{background:#fff;border:1px solid #e7e7e7;border-radius:3px;padding:15px 12px 23px;box-shadow:0 1px 1px #ddd;margin-bottom:24px}
+.heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:3px 0 16px}
+h1{font-size:18px;font-weight:400;line-height:1.3;margin:0;max-width:560px}
+button{border:0;border-radius:2px;color:#fff;cursor:pointer;font:13px Arial,sans-serif}
+.update{background:var(--btn);padding:8px 12px;white-space:nowrap}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr .75fr .85fr 1.15fr .65fr;border:1px solid #e5e5e5;margin-bottom:14px}
+.info-grid div{padding:12px 8px;min-height:72px;display:flex;align-items:center;border-right:1px solid #e5e5e5;line-height:1.35}
+.info-grid div:last-child{border-right:0}
+h2{font-size:16px;margin:14px 0 9px}
+p{margin:0 0 14px;line-height:1.45}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid #e2e2e2;text-align:left;padding:10px 10px;line-height:1.25}
+th{font-weight:bold}
+.total td{font-weight:bold}
+.fee-title{font-size:18px;font-weight:400;margin:3px 0 24px}
+.fee-table th,.fee-table td{padding:11px 10px}
+.fee-table td:last-child,.fee-table th:last-child{text-align:right;width:30%}
+.actions{display:grid;grid-template-columns:1.5fr 1fr 1fr .9fr;gap:26px;align-items:start;margin-top:18px}
+.actions .update{font-size:14px;padding:11px 14px}
+.pay{background:var(--green);font-weight:bold;line-height:2.5;padding:7px 12px;min-height:74px;max-width:124px;width:100%;justify-self:center}
+footer{color:var(--blue);font-size:13px;margin-top:20px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0006;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal{background:#fff;border-radius:5px;padding:22px;max-width:360px;width:100%;box-shadow:0 8px 30px #0003}
+.modal h3{margin:0 0 10px;font-size:17px}.modal p{margin-bottom:18px}
+.close{background:var(--btn);padding:8px 16px}
+@media(max-width:700px){
+ .sidebar{width:135px;padding:25px 12px}.main{margin-left:135px;padding:24px 10px}
+ .topbar{padding:0 12px}.panel{padding:12px 9px 18px}
+ .heading-row{display:block}.heading-row .update{margin-top:12px}
+ h1{font-size:16px}.info-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .info-grid div{font-size:11px;min-height:60px;padding:7px 5px}
+ th,td{padding:8px 6px;font-size:11px}
+ .actions{grid-template-columns:1fr 1fr;gap:12px}
+ .actions .update{width:100%;grid-column:1/-1}
+ .pay{max-width:none;min-height:70px}
+ .fee-title{margin-bottom:16px}
+}
+@media(max-width:430px){
+ .sidebar{width:112px;padding-left:9px;padding-right:7px;font-size:12px}
+ .main{margin-left:112px;padding-left:7px;padding-right:7px}
+ .user{font-size:11px}.brand{font-size:16px}
+ .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .info-grid div{border-bottom:1px solid #e5e5e5}
+ .info-grid div:nth-child(2n){border-right:0}
+ table{min-width:500px}.table-wrap{overflow-x:auto}
+ .actions{gap:9px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">IGNOU</div><div class="user"><span class="avatar"></span><span>2650982050</span></div></header>
+<aside class="sidebar"><strong>Re-Registration</strong><a href="#">Programme</a><a href="#">Re-Registration</a></aside>
+<main class="main">
+ <div class="breadcrumb"><a href="#">Home</a> &nbsp;/&nbsp; Re-Registration</div>
+ <section class="panel">
+  <div class="heading-row"><h1>Course selection for BCA_NEW : Bachelor of Computer Applications</h1><button class="update" onclick="showModal('Course selection','This is a visual replica. The original IGNOU account is not connected, so course changes cannot be submitted.')">Update Course Selection</button></div>
+  <div class="info-grid">
+   <div>Enrolment<br>Number:</div><div>2650982050</div><div>Programme</div><div>BCA_NEW :<br>Bachelor of<br>Computer<br>Applications</div><div>Session</div><div>2027-<br>JANUARY</div><div>Reference<br>Number :<br>1021104501479</div><div>Category<br>: SC</div>
+  </div>
+  <h2>Study material type selection</h2>
+  <p>2. I opt for receiving the study material in printed form.</p>
+  <h2>Your Course Selections</h2>
+  <div class="table-wrap"><table>
+   <thead><tr><th>S.No</th><th>Course Code</th><th>Name of Course</th><th>Credits</th><th>Term</th></tr></thead>
+   <tbody>
+    <tr><td>1</td><td>FEG2</td><td>Foundation Course in English 2</td><td>4</td><td>2 SEMESTER</td></tr>
+    <tr><td>2</td><td>MCS201</td><td>Programming in C and Python</td><td>4</td><td>2 SEMESTER</td></tr>
+    <tr><td>3</td><td>MCS202</td><td>Computer Organisation</td><td>4</td><td>2 SEMESTER</td></tr>
+    <tr><td>4</td><td>MCS203</td><td>Operating Systems</td><td>4</td><td>2 SEMESTER</td></tr>
+    <tr><td>5</td><td>MCSL204</td><td>WINDOWS and LINUX Lab</td><td>2</td><td>2 SEMESTER</td></tr>
+    <tr><td>6</td><td>MCSL205</td><td>C and Python Lab</td><td>2</td><td>2 SEMESTER</td></tr>
+    <tr class="total"><td colspan="3">Total Credit</td><td>20</td><td></td></tr>
+   </tbody>
+  </table></div>
+ </section>
+ <section class="panel">
+  <div class="fee-title">Fee Details</div>
+  <table class="fee-table">
+   <thead><tr><th colspan="2">Fee Details</th></tr><tr><th>DESCRIPTION</th><th>AMOUNT(INR)</th></tr></thead>
+   <tbody><tr><td>Re-Registration fee for programme</td><td>10550.00</td></tr><tr class="total"><td>Total amount</td><td>10550.00 INR</td></tr></tbody>
+  </table>
+  <div class="actions">
+   <button class="update" onclick="showModal('Course selection','This is a visual replica. The original IGNOU account is not connected, so course changes cannot be submitted.')">Update Course Selection</button>
+   <button class="pay" onclick="showModal('IDBI payment gateway','Payment is disabled in this replica. Use the official IGNOU Samarth portal to make a real payment.')">Pay fee<br>Payment<br>Gateway<br>(IDBI)</button>
+   <button class="pay" onclick="showModal('Razorpay HDFC gateway','Payment is disabled in this replica. Use the official IGNOU Samarth portal to make a real payment.')">Pay fee<br>Payment<br>Gateway<br>(Razorpay<br>HDFC)</button>
+   <button class="pay" onclick="showModal('Cashfree payment','Payment is disabled in this replica. Use the official IGNOU Samarth portal to make a real payment.')">Pay fee<br>Cashfree</button>
+  </div>
+ </section>
+ <footer>© Project Samarth</footer>
+</main>
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true"><div class="modal"><h3 id="modalTitle"></h3><p id="modalText"></p><button class="close" onclick="closeModal()">Close</button></div></div>
+<script>
+function showModal(title,message){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=message;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+</script>
+</body>
+</html>
